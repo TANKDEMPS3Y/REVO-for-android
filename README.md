@@ -1,112 +1,77 @@
-# REVO 2.1.10 — Android
+<div align="center">
+  <img src="assets/revo-logo-256.png" alt="REVO logo" width="96" />
+  <h1>REVO for Android</h1>
+  <p><strong>v2.4.0</strong> &nbsp;·&nbsp; Android 7.0+ &nbsp;·&nbsp; ARM64 &amp; x86_64</p>
+  <p><strong><a href="https://github.com/TANKDEMPS3Y/REVO-for-android/releases/download/v2.4.0/REVO-2.4.0.apk">Download APK</a></strong> &nbsp;·&nbsp; <a href="https://github.com/TANKDEMPS3Y/REVO-for-android/releases/download/v2.4.0/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://github.com/TANKDEMPS3Y/REVO-for-android/releases">Releases</a></p>
+  <p><a href="README.fa.md">راهنمای فارسی</a> &nbsp;·&nbsp; <a href="RELEASE-NOTES-2.4.0.md">Release notes</a> &nbsp;·&nbsp; <a href="https://github.com/TANKDEMPS3Y/REVO-for-windows">Windows</a></p>
+</div>
 
-REVO is a native Android connectivity application powered by the bundled Xray core. It connects to the servers you add and provides server management, subscription support, and configurable DNS options.
-
-## Screenshots
-
-### Connect
-
-<p align="center">
-  <img src="screenshots/connect.jpg" width="250" alt="REVO Connect" />
-</p>
-
-### Servers
+Import a link, file or QR image, compare server delays and connect from the home screen. Choose VPN mode for device traffic or point individual apps at the local proxy.
 
 <p align="center">
-  <img src="screenshots/servers.jpg" width="250" alt="REVO Servers" />
+  <a href="screenshots/2.4.0/home-en.png"><img src="screenshots/2.4.0/home-en.png" alt="Home screen with a sample Soar profile" width="29%" /></a>
+  <a href="screenshots/2.4.0/servers-en.png"><img src="screenshots/2.4.0/servers-en.png" alt="Saved servers, favourites and delay tests" width="29%" /></a>
+  <a href="screenshots/2.4.0/advanced-en.png"><img src="screenshots/2.4.0/advanced-en.png" alt="Advanced options including Aether and Proxy Chain" width="29%" /></a>
 </p>
 
-### Subscription
+## Install on Android
+
+1. Download [`REVO-2.4.0.apk`](https://github.com/TANKDEMPS3Y/REVO-for-android/releases/download/v2.4.0/REVO-2.4.0.apk) on an ARM64 or x86_64 device running Android 7.0 or newer. **For Aether, use Android 10 or newer.** The bundled core targets API 29 and has not been verified on Android 7–9.
+2. Compare the APK's SHA-256 with its entry in [SHA256SUMS.txt](https://github.com/TANKDEMPS3Y/REVO-for-android/releases/download/v2.4.0/SHA256SUMS.txt). Open the APK and follow the Android installation prompt.
+3. On the first connection in VPN mode, Android asks for permission to create a VPN. Local proxy mode only affects apps you configure to use it.
+
+**Updating an existing installation** · Back up important profiles first. Install the signed APK over the existing app. Android requires a matching signing key. Uninstalling removes local app data.
+
+<details>
+<summary>Package ID and signing certificate</summary>
+
+Package `com.revo.android` · version code `24000`. The signing certificate matches the one published for 2.1.10. This SHA-256 fingerprint identifies the signing certificate. The APK file has a separate checksum for each release.
+
+`D0:02:63:5D:3C:37:73:17:14:FE:3B:9F:1C:C9:69:49:29:21:DD:77:84:F7:01:D5:3E:EF:FA:D4:FE:71:A5:99`
+
+</details>
+
+## Connect your first server
+
+1. In **Servers**, tap **+**, paste a link, choose a file or select a QR image, then tap **Import**. To subscribe to a provider’s list, open **Subscriptions** and add the subscription URL there.
+2. Select a saved server. Open **Connect**, choose the connection mode and press **Connect**.
+3. Choose **Real delay**. In 2.4.0, the home screen and **Servers** use the same result for the active connection. An earlier failure cannot replace a successful measurement from this session.
+
+The screenshots use a local demo profile. Your server list and connection results will be different.
+
+## Add a server manually
+
+Open **Add server → Advanced** and pick a protocol.
+
+- **Xray** includes VLESS, VMess, Trojan, Shadowsocks, WireGuard and JSON. In **Xray → Xray JSON**, choose **Add from file**. The editor accepts UTF-8 and UTF-16 with a byte order mark. Cancelling keeps the text you already entered.
+- **Aether** accepts an `aether://` link or a manual profile. Find exit countries by their English or Persian names or by country code. Select several to limit exits, switch to exclude mode to avoid them, or clear the list for automatic selection.
+- **DNS tunnels** have separate entries for MasterDNS, CottenDNS, Soar and CottenMax. Use the domain, resolver addresses and any required key from your provider.
+- **SOCKS5 and HTTP CONNECT** can be saved as servers with optional authentication. Plain HTTP can expose credentials on the network.
+- **Firefox VPN** has its own setup screen. Access depends on the provider and your account.
 
 <p align="center">
-  <img src="screenshots/subscription.jpg" width="250" alt="REVO Subscription" />
+  <a href="screenshots/2.4.0/dns-en.png"><img src="screenshots/2.4.0/dns-en.png" alt="Four separate DNS tunnel entries" width="35%" /></a>
+  <a href="screenshots/2.4.0/json-en.png"><img src="screenshots/2.4.0/json-en.png" alt="Add from file inside the Xray JSON editor" width="35%" /></a>
 </p>
 
-### Settings
+## Set up a two-hop connection
 
-<p align="center">
-  <img src="screenshots/settings.jpg" width="250" alt="REVO Settings" />
-</p>
+Save two compatible servers first. Open **Add server → Advanced → Proxy Chain**, choose the entry server and a different exit server, then save. Select the chain in **Servers**. DNS tunnels and Firefox VPN can only be the entry. Test each hop separately if the chain fails.
 
-## Download
+## Send Iranian sites directly
 
-| File | Purpose |
-|---|---|
-| `REVO-2.1.10.apk` | Official Android installer, signed with the permanent REVO release key. |
-| `SHA256SUMS.txt` | SHA-256 checksum for verifying the APK download. |
+Open **Settings → Advanced settings → Routing rules → Built-in routing** and select **Direct Iran**. Leave **Domain resolution** on **Automatic**. Local addresses, `.ir` domains and destinations matching the bundled Iranian domain or IP lists use the direct route. Other traffic follows your server unless a higher-priority rule applies.
 
-## Requirements
+Add exceptions under **Custom rules**. Enable **Custom rules first** to give them priority. Choose **Save as profile** to reuse the configuration. Tap **Save advanced settings** and reconnect.
 
-- Android 7.0 (API 24) or newer.
-- Supported architectures: `arm64-v8a` and `x86_64`.
-- 32-bit-only ARM devices are not supported.
-- Internet access for VPN/proxy connections and subscription updates.
+> A direct connection exposes your regular public IP to the destination. Matching depends on the available domain and IP lists.
 
-## Install (First Time)
+## If a test fails
 
-1. Download `REVO-2.1.10.apk`.
-2. Open the APK and allow installation from this source when Android asks.
-3. Open REVO and add a server using a share link, manual entry, or subscription URL.
-4. Select a server and press Connect.
-5. Android requests VPN permission when VPN mode is first activated. Local Proxy mode does not require VPN permission.
-
-## Upgrade from an Earlier Version
-
-This is the first REVO Android release signed with the permanent release key.
-
-APKs signed with a different key cannot be installed over one another.
-
-- If you have an earlier debug-key-signed build (such as 2.1.9 or the initial 2.1.10 build), you must uninstall it before installing this release.
-- Uninstalling removes local app data, including servers, subscriptions, settings, and DNS profiles. Back up important configurations first.
-- Future REVO 2.1.x releases signed with the same permanent key can be installed over this version while preserving app data.
-
-The application ID remains unchanged: `com.revo.android`.
-
-## Verify the Download
-
-On Windows PowerShell:
-
-```powershell
-Get-FileHash .\REVO-2.1.10.apk -Algorithm SHA256
-```
-
-On Linux or macOS:
-
-```sh
-sha256sum -c SHA256SUMS.txt
-```
-
-Compare the result with the published SHA-256 checksum.
-
-### Signing Certificate
-
-The APK is signed with the permanent REVO release key.
-
-Certificate SHA-256 fingerprint:
-
-```text
-D0:02:63:5D:3C:37:73:17:14:FE:3B:9F:1C:C9:69:49:29:21:DD:77:84:F7:01:D5:3E:EF:FA:D4:FE:71:A5:99
-```
-
-## What's New in 2.1.10
-
-- DNS settings have been reorganized under Advanced Settings.
-- Local DNS, Fake DNS, and VPN DNS options are now grouped together.
-- VPN DNS configures the resolver used by the VPN interface and the Xray core.
-- An active DNS Changer profile takes precedence while connected.
-- Version: 2.1.10
-- Version code: 22000
-
-## Security and Privacy
-
-- The Xray core is bundled with the application.
-- The permanent signing keystore and passwords are not included in this repository.
-- Always download REVO from this official repository.
-
-## License
-
-REVO is proprietary, closed-source software. Its application source code is not distributed through this repository.
+- Check the server, subscription expiry, test destination and timeout. Reconnect after editing an active server or either hop of a chain.
+- For Soar, confirm the domain and public key. Try one known resolver with automatic selection disabled and use a transport supported by your server. DNS Changer uses the Android VPN slot for DNS requests and leaves other traffic on its usual route.
+- When [reporting an issue](https://github.com/TANKDEMPS3Y/REVO-for-android/issues), include your OS and app versions and the steps to reproduce it. Remove account details, subscription links, keys, server addresses and credentials from screenshots and logs.
 
 ---
 
-Thank you for using REVO!
+REVO is closed-source. This repository hosts documentation, screenshots and [binary releases](https://github.com/TANKDEMPS3Y/REVO-for-android/releases/tag/v2.4.0). Independent components retain their own licenses. See [third-party notices and source downloads](THIRD-PARTY.md).
